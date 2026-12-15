@@ -74,6 +74,7 @@ class Engine:
                 r = "llm"
 
         retrieved: list[str] = []
+        context = ""
         answerable = None
         guard_tripped: list[int] = []
         source = "template"
@@ -125,6 +126,7 @@ class Engine:
             "reply_register": register,
             "model_answerable": answerable,
             "retrieved": retrieved,
+            "context": context,
             "guard_unsupported_numbers": guard_tripped,
             "steps": ledger.to_list(),
             "provider_calls": ledger.calls,

@@ -1,0 +1,12 @@
+60 records, 25 kb docs
+
+c002  ref-number-not-in-kb(strict)     [9000] in: Premium is NPR 8,500 per month, and at Jhamsikhel there is an extra NPR 500 per month for 
+c009  phone-violates-profile-rule      7781920334 | msg: Order id 7781920334 - I paid yesterday but my membership still shows i
+c016  ref-number-not-in-cited-docs     [1000]
+c019  ref-number-not-in-kb(strict)     [60000] in: A 12-month Premium membership is NPR 75,000, and the registration fee is waived on 12-mont
+c028  ref-number-not-in-kb(strict)     [9000] in: प्रिमियम मासिक रु. ८,५०० हो, र झम्सिखेलमा रुफटप स्टुडियोको कारण महिनाको रु. ५०० थप लाग्छ, 
+c030  ref-number-not-in-kb(strict)     [42] in: तपाईंको सदस्यता अझै ४२ दिन बाँकी छ।
+c030  answerable-without-doc           reference: तपाईंको सदस्यता अझै ४२ दिन बाँकी छ।
+c041  ref-number-not-in-kb(strict)     [4500] in: Monthly: Basic NPR 3,500, Plus NPR 4,500, Premium NPR 8,500. Registration fee NPR 1,000 on
+
+Also review by hand: every reference next to its cited doc (python -m eval.audit_labels --side-by-side).

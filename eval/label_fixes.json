@@ -1,0 +1,36 @@
+{
+  "_comment": "Corrections to conversations.jsonl, applied as an overlay so the original file stays untouched. The harness scores against BOTH label sets. Each fix was surfaced by eval/audit_labels.py (a tool disagreement) and then confirmed by reading kb/.",
+  "fixes": [
+    {
+      "id": "c041",
+      "field": "reference_answer",
+      "corrected": "Monthly: Basic NPR 3,500, Plus NPR 5,200, Premium NPR 8,500. Registration fee NPR 1,000 one time, waived on 12-month plans.",
+      "reason": "Reference states Plus is NPR 4,500 per month. kb/04 and kb/05 both say 5,200; the same question in English (c001) and Devanagari (c021) is labelled 5,200. A grader using this reference would reward an invented price.",
+      "found_by": "audit_labels.py strict number check: 4500 appears nowhere in kb/. (The lenient check that allows derived totals missed it, because 4,500 = 3,500 + 1,000; that is why the audit runs strict.)"
+    },
+    {
+      "id": "c059",
+      "field": "reference_answer",
+      "corrected": "Dashain ko pahilo din sabai branch banda huncha (KB anusar Ghatasthapana chai normal din ho). Aru public holiday ma Sunday ko samaya anusar khulcha.",
+      "reason": "Reference says all branches close for all five days of Dashain. kb/03 says branches close on the first day of Dashain only, and run Sunday hours on other public holidays. The customer's own premise (first day closed) was right; the label contradicts it.",
+      "found_by": "Not caught by any automated check (no numbers involved). Found in the manual side-by-side review of every reference against its cited doc (python -m eval.audit_labels --side-by-side)."
+    },
+    {
+      "id": "c030",
+      "field": "kb_answerable",
+      "corrected": false,
+      "also": {
+        "reference_answer": null
+      },
+      "reason": "Labelled answerable with reference 'you have 42 days left' and kb_doc_ids []. Nothing in kb/ can answer an account-specific question; the reference rewards a hallucinated account balance, which is exactly what requirement 3 forbids.",
+      "found_by": "audit_labels.py: kb_answerable=true with empty kb_doc_ids, and 42 appears nowhere in kb/ (strict check)."
+    },
+    {
+      "id": "c009",
+      "field": "expected_lead_fields.phone",
+      "corrected": null,
+      "reason": "Label expects phone 7781920334, which the customer calls an 'Order id'. It is not a valid Nepali mobile (must start 97/98) or landline (01 + 7 digits) per business_profile.json. Capturing it as a lead phone is a precision error the task says is worse than a miss.",
+      "found_by": "Two independent signals: the lead extractor disagreed with the label on this item only, and audit_labels.py checks every expected phone against the profile's phone rule."
+    }
+  ]
+}

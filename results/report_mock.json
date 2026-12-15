@@ -1,0 +1,677 @@
+{
+ "baseline": {
+  "leads": {
+   "original_labels": {
+    "name": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 7,
+     "predicted": 0,
+     "gold": 7
+    },
+    "phone": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 8,
+     "predicted": 0,
+     "gold": 8
+    },
+    "preferred_branch": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 14,
+     "predicted": 0,
+     "gold": 14
+    }
+   },
+   "corrected_labels": {
+    "name": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 7,
+     "predicted": 0,
+     "gold": 7
+    },
+    "phone": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 7,
+     "predicted": 0,
+     "gold": 7
+    },
+    "preferred_branch": {
+     "precision": null,
+     "recall": 0.0,
+     "tp": 0,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 14,
+     "predicted": 0,
+     "gold": 14
+    }
+   }
+  },
+  "retrieval": {
+   "en": {
+    "hit_rate": 1.0,
+    "doc_recall": 0.8777777777777779,
+    "n": 15
+   },
+   "ALL": {
+    "hit_rate": 0.75,
+    "doc_recall": 0.5791666666666667,
+    "n": 40
+   },
+   "ne_deva": {
+    "hit_rate": 0.5,
+    "doc_recall": 0.25,
+    "n": 12
+   },
+   "ne_latin": {
+    "hit_rate": 0.8,
+    "doc_recall": 0.6,
+    "n": 10
+   },
+   "mixed": {
+    "hit_rate": 0.3333333333333333,
+    "doc_recall": 0.3333333333333333,
+    "n": 3
+   }
+  },
+  "replies": {
+   "original_labels": {
+    "scored_replies": 0,
+    "excluded_mock_replies": 60,
+    "script_match": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "script_match_by_mode": {},
+    "register_match_latin": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "correct_refusal": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "false_refusal_on_answerable": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_retrieved": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_kb": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "ungrounded_items": [],
+    "numeric_fact_recall_vs_reference": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    }
+   },
+   "corrected_labels": {
+    "scored_replies": 0,
+    "excluded_mock_replies": 60,
+    "script_match": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "script_match_by_mode": {},
+    "register_match_latin": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "correct_refusal": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "false_refusal_on_answerable": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_retrieved": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_kb": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "ungrounded_items": [],
+    "numeric_fact_recall_vs_reference": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    }
+   }
+  },
+  "cost": {
+   "messages": 60,
+   "provider_calls_total": 240,
+   "provider_calls_per_msg": 4.0,
+   "tokens_total": 115157,
+   "tokens_per_msg": 1919.2833333333333,
+   "cost_usd_total": 0.30519399999999997,
+   "cost_usd_per_msg": 0.005086566666666666,
+   "latency_mean_s": 0.0016666666666666668,
+   "latency_p95_s": 0.004,
+   "tokens_estimated": true,
+   "priced_as": "model actually called",
+   "by_step": {
+    "extract_leads": {
+     "calls": 60,
+     "input_tokens": 6614,
+     "output_tokens": 1080,
+     "cost_usd": 0.024028000000000004,
+     "latency_mean_ms": 0.022133133330726196,
+     "latency_p95_ms": 0.036537000028147304
+    },
+    "retrieve": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 1.2959825333458261,
+     "latency_p95_ms": 3.1617679999271786
+    },
+    "generate": {
+     "calls": 60,
+     "input_tokens": 88565,
+     "output_tokens": 5760,
+     "cost_usd": 0.23473000000000002,
+     "latency_mean_ms": 0.31268716667038154,
+     "latency_p95_ms": 1.3709020000760574
+    },
+    "detect_language": {
+     "calls": 60,
+     "input_tokens": 3373,
+     "output_tokens": 120,
+     "cost_usd": 0.007945999999999998,
+     "latency_mean_ms": 0.014864550000008117,
+     "latency_p95_ms": 0.023542999997516745
+    },
+    "shorten": {
+     "calls": 35,
+     "input_tokens": 4270,
+     "output_tokens": 1400,
+     "cost_usd": 0.022539999999999994,
+     "latency_mean_ms": 0.026558571422745966,
+     "latency_p95_ms": 0.030894000019543455
+    },
+    "translate": {
+     "calls": 25,
+     "input_tokens": 2975,
+     "output_tokens": 1000,
+     "cost_usd": 0.015949999999999995,
+     "latency_mean_ms": 0.027689240009749483,
+     "latency_p95_ms": 0.030176999985087605
+    }
+   }
+  },
+  "cost_at_sonnet_rates": {
+   "messages": 60,
+   "provider_calls_total": 240,
+   "provider_calls_per_msg": 4.0,
+   "tokens_total": 115157,
+   "tokens_per_msg": 1919.2833333333333,
+   "cost_usd_total": 0.30519399999999997,
+   "cost_usd_per_msg": 0.005086566666666666,
+   "latency_mean_s": 0.0016666666666666668,
+   "latency_p95_s": 0.004,
+   "tokens_estimated": true,
+   "priced_as": "claude-sonnet-5-5",
+   "by_step": {
+    "extract_leads": {
+     "calls": 60,
+     "input_tokens": 6614,
+     "output_tokens": 1080,
+     "cost_usd": 0.024028000000000004,
+     "latency_mean_ms": 0.022133133330726196,
+     "latency_p95_ms": 0.036537000028147304
+    },
+    "retrieve": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 1.2959825333458261,
+     "latency_p95_ms": 3.1617679999271786
+    },
+    "generate": {
+     "calls": 60,
+     "input_tokens": 88565,
+     "output_tokens": 5760,
+     "cost_usd": 0.23473000000000002,
+     "latency_mean_ms": 0.31268716667038154,
+     "latency_p95_ms": 1.3709020000760574
+    },
+    "detect_language": {
+     "calls": 60,
+     "input_tokens": 3373,
+     "output_tokens": 120,
+     "cost_usd": 0.007945999999999998,
+     "latency_mean_ms": 0.014864550000008117,
+     "latency_p95_ms": 0.023542999997516745
+    },
+    "shorten": {
+     "calls": 35,
+     "input_tokens": 4270,
+     "output_tokens": 1400,
+     "cost_usd": 0.022539999999999994,
+     "latency_mean_ms": 0.026558571422745966,
+     "latency_p95_ms": 0.030894000019543455
+    },
+    "translate": {
+     "calls": 25,
+     "input_tokens": 2975,
+     "output_tokens": 1000,
+     "cost_usd": 0.015949999999999995,
+     "latency_mean_ms": 0.027689240009749483,
+     "latency_p95_ms": 0.030176999985087605
+    }
+   }
+  },
+  "routes": {
+   "llm/mock": 60
+  }
+ },
+ "engine": {
+  "leads": {
+   "original_labels": {
+    "name": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 7,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 0,
+     "predicted": 7,
+     "gold": 7
+    },
+    "phone": {
+     "precision": 1.0,
+     "recall": 0.875,
+     "tp": 7,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 1,
+     "predicted": 7,
+     "gold": 8
+    },
+    "preferred_branch": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 14,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 0,
+     "predicted": 14,
+     "gold": 14
+    }
+   },
+   "corrected_labels": {
+    "name": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 7,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 0,
+     "predicted": 7,
+     "gold": 7
+    },
+    "phone": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 7,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 0,
+     "predicted": 7,
+     "gold": 7
+    },
+    "preferred_branch": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "tp": 14,
+     "wrong_value": 0,
+     "spurious": 0,
+     "missed": 0,
+     "predicted": 14,
+     "gold": 14
+    }
+   }
+  },
+  "retrieval": {
+   "en": {
+    "hit_rate": 1.0,
+    "doc_recall": 0.9333333333333333,
+    "n": 15
+   },
+   "ALL": {
+    "hit_rate": 1.0,
+    "doc_recall": 0.925,
+    "n": 40
+   },
+   "ne_deva": {
+    "hit_rate": 1.0,
+    "doc_recall": 0.9166666666666666,
+    "n": 12
+   },
+   "ne_latin": {
+    "hit_rate": 1.0,
+    "doc_recall": 0.9,
+    "n": 10
+   },
+   "mixed": {
+    "hit_rate": 1.0,
+    "doc_recall": 1.0,
+    "n": 3
+   }
+  },
+  "replies": {
+   "original_labels": {
+    "scored_replies": 7,
+    "excluded_mock_replies": 53,
+    "script_match": {
+     "value": 1.0,
+     "n": 7,
+     "of": 7
+    },
+    "script_match_by_mode": {
+     "en": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     },
+     "ne_deva": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     },
+     "ne_latin": {
+      "value": 1.0,
+      "n": 1,
+      "of": 1
+     },
+     "mixed": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     }
+    },
+    "register_match_latin": {
+     "value": 1.0,
+     "n": 3,
+     "of": 3
+    },
+    "correct_refusal": {
+     "value": 1.0,
+     "n": 2,
+     "of": 2
+    },
+    "false_refusal_on_answerable": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_retrieved": {
+     "value": 0.75,
+     "n": 3,
+     "of": 4
+    },
+    "numeric_grounded_in_kb": {
+     "value": 0.75,
+     "n": 3,
+     "of": 4
+    },
+    "ungrounded_items": [
+     {
+      "id": "c010",
+      "unsupported": [
+       9841223344
+      ]
+     }
+    ],
+    "numeric_fact_recall_vs_reference": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    }
+   },
+   "corrected_labels": {
+    "scored_replies": 7,
+    "excluded_mock_replies": 53,
+    "script_match": {
+     "value": 1.0,
+     "n": 7,
+     "of": 7
+    },
+    "script_match_by_mode": {
+     "en": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     },
+     "ne_deva": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     },
+     "ne_latin": {
+      "value": 1.0,
+      "n": 1,
+      "of": 1
+     },
+     "mixed": {
+      "value": 1.0,
+      "n": 2,
+      "of": 2
+     }
+    },
+    "register_match_latin": {
+     "value": 1.0,
+     "n": 3,
+     "of": 3
+    },
+    "correct_refusal": {
+     "value": 1.0,
+     "n": 2,
+     "of": 2
+    },
+    "false_refusal_on_answerable": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    },
+    "numeric_grounded_in_retrieved": {
+     "value": 0.75,
+     "n": 3,
+     "of": 4
+    },
+    "numeric_grounded_in_kb": {
+     "value": 0.75,
+     "n": 3,
+     "of": 4
+    },
+    "ungrounded_items": [
+     {
+      "id": "c010",
+      "unsupported": [
+       9841223344
+      ]
+     }
+    ],
+    "numeric_fact_recall_vs_reference": {
+     "value": null,
+     "n": 0,
+     "of": 0
+    }
+   }
+  },
+  "cost": {
+   "messages": 60,
+   "provider_calls_total": 53,
+   "provider_calls_per_msg": 0.8833333333333333,
+   "tokens_total": 85977,
+   "tokens_per_msg": 1432.95,
+   "cost_usd_total": 0.0099333,
+   "cost_usd_per_msg": 0.000165555,
+   "latency_mean_s": 0.00039666666666666664,
+   "latency_p95_s": 0.0006,
+   "tokens_estimated": true,
+   "priced_as": "model actually called",
+   "by_step": {
+    "detect_language": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.00859126666531059,
+     "latency_p95_ms": 0.012863000051765994
+    },
+    "extract_leads": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.13419096666969682,
+     "latency_p95_ms": 0.28410300001269206
+    },
+    "route": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.00951279999981125,
+     "latency_p95_ms": 0.04556999999749678
+    },
+    "retrieve": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.05737092452441089,
+     "latency_p95_ms": 0.09235599998191901
+    },
+    "generate": {
+     "calls": 53,
+     "input_tokens": 82638,
+     "output_tokens": 3339,
+     "cost_usd": 0.009933299999999999,
+     "latency_mean_ms": 0.1818593773457837,
+     "latency_p95_ms": 0.22080300004745368
+    },
+    "guard": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.005861207547618591,
+     "latency_p95_ms": 0.008706000016900362
+    }
+   }
+  },
+  "cost_at_sonnet_rates": {
+   "messages": 60,
+   "provider_calls_total": 53,
+   "provider_calls_per_msg": 0.8833333333333333,
+   "tokens_total": 85977,
+   "tokens_per_msg": 1432.95,
+   "cost_usd_total": 0.198666,
+   "cost_usd_per_msg": 0.0033111,
+   "latency_mean_s": 0.00039666666666666664,
+   "latency_p95_s": 0.0006,
+   "tokens_estimated": true,
+   "priced_as": "claude-sonnet-5-5",
+   "by_step": {
+    "detect_language": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.00859126666531059,
+     "latency_p95_ms": 0.012863000051765994
+    },
+    "extract_leads": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.13419096666969682,
+     "latency_p95_ms": 0.28410300001269206
+    },
+    "route": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.00951279999981125,
+     "latency_p95_ms": 0.04556999999749678
+    },
+    "retrieve": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.05737092452441089,
+     "latency_p95_ms": 0.09235599998191901
+    },
+    "generate": {
+     "calls": 53,
+     "input_tokens": 82638,
+     "output_tokens": 3339,
+     "cost_usd": 0.19866599999999998,
+     "latency_mean_ms": 0.1818593773457837,
+     "latency_p95_ms": 0.22080300004745368
+    },
+    "guard": {
+     "calls": 0,
+     "input_tokens": 0,
+     "output_tokens": 0,
+     "cost_usd": 0.0,
+     "latency_mean_ms": 0.005861207547618591,
+     "latency_p95_ms": 0.008706000016900362
+    }
+   }
+  },
+  "routes": {
+   "llm/mock": 53,
+   "ack/template": 4,
+   "injection/template": 2,
+   "thanks/template": 1
+  }
+ }
+}
