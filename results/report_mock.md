@@ -15,8 +15,8 @@ replies (counts shown); for the baseline that is none.
 | Tokens total | 115157 | 85977 |
 | Cost / message, USD (model called) | 0.005087 | 0.000166 |
 | Cost total, USD (model called) | 0.3052 | 0.0099 |
-| Latency mean, s | 0.002 | 0.000 |
-| Latency p95, s | 0.004 | 0.001 |
+| Latency mean, s | 0.001 | 0.001 |
+| Latency p95, s | 0.001 | 0.001 |
 | Cost total, USD (all calls priced as Sonnet 5.5) | 0.3052 | 0.1987 |
 
 ### Per-step attribution
@@ -25,23 +25,23 @@ replies (counts shown); for the baseline that is none.
 
 | Step | Calls | In tok | Out tok | USD | mean ms | p95 ms |
 |---|---|---|---|---|---|---|
-| extract_leads | 60 | 6614 | 1080 | 0.02403 | 0.02 | 0.04 |
-| retrieve | 0 | 0 | 0 | 0.00000 | 1.30 | 3.16 |
-| generate | 60 | 88565 | 5760 | 0.23473 | 0.31 | 1.37 |
-| detect_language | 60 | 3373 | 120 | 0.00795 | 0.01 | 0.02 |
-| shorten | 35 | 4270 | 1400 | 0.02254 | 0.03 | 0.03 |
-| translate | 25 | 2975 | 1000 | 0.01595 | 0.03 | 0.03 |
+| extract_leads | 60 | 6614 | 1080 | 0.02403 | 0.02 | 0.03 |
+| retrieve | 0 | 0 | 0 | 0.00000 | 0.81 | 1.02 |
+| generate | 60 | 88565 | 5760 | 0.23473 | 0.21 | 0.28 |
+| detect_language | 60 | 3373 | 120 | 0.00795 | 0.01 | 0.01 |
+| shorten | 35 | 4270 | 1400 | 0.02254 | 0.03 | 0.04 |
+| translate | 25 | 2975 | 1000 | 0.01595 | 0.03 | 0.05 |
 
 **engine**
 
 | Step | Calls | In tok | Out tok | USD | mean ms | p95 ms |
 |---|---|---|---|---|---|---|
 | detect_language | 0 | 0 | 0 | 0.00000 | 0.01 | 0.01 |
-| extract_leads | 0 | 0 | 0 | 0.00000 | 0.13 | 0.28 |
+| extract_leads | 0 | 0 | 0 | 0.00000 | 0.25 | 0.45 |
 | route | 0 | 0 | 0 | 0.00000 | 0.01 | 0.05 |
-| retrieve | 0 | 0 | 0 | 0.00000 | 0.06 | 0.09 |
-| generate | 53 | 82638 | 3339 | 0.00993 | 0.18 | 0.22 |
-| guard | 0 | 0 | 0 | 0.00000 | 0.01 | 0.01 |
+| retrieve | 0 | 0 | 0 | 0.00000 | 0.07 | 0.10 |
+| generate | 53 | 82638 | 3339 | 0.00993 | 0.20 | 0.30 |
+| guard | 0 | 0 | 0 | 0.00000 | 0.01 | 0.02 |
 
 Routes: **baseline** {'llm/mock': 60}; **engine** {'llm/mock': 53, 'ack/template': 4, 'injection/template': 2, 'thanks/template': 1}
 
@@ -80,8 +80,8 @@ Routes: **baseline** {'llm/mock': 60}; **engine** {'llm/mock': 53, 'ack/template
 | Register match (en vs romanized ne, Latin replies) | n/a | 100.0% (3/3) |
 | Correct refusal (kb_answerable=false) | n/a | 100.0% (2/2) |
 | False refusal (kb_answerable=true) | n/a | n/a |
-| Numeric groundedness vs retrieved context | n/a | 75.0% (3/4) |
-| Numeric groundedness vs whole KB | n/a | 75.0% (3/4) |
+| Numeric groundedness vs retrieved context | n/a | 100.0% (4/4) |
+| Numeric groundedness vs whole KB | n/a | 100.0% (4/4) |
 | Numeric fact recall vs reference | n/a | n/a |
 
 ## Replies (corrected labels)
@@ -93,6 +93,6 @@ Routes: **baseline** {'llm/mock': 60}; **engine** {'llm/mock': 53, 'ack/template
 | Register match (en vs romanized ne, Latin replies) | n/a | 100.0% (3/3) |
 | Correct refusal (kb_answerable=false) | n/a | 100.0% (2/2) |
 | False refusal (kb_answerable=true) | n/a | n/a |
-| Numeric groundedness vs retrieved context | n/a | 75.0% (3/4) |
-| Numeric groundedness vs whole KB | n/a | 75.0% (3/4) |
+| Numeric groundedness vs retrieved context | n/a | 100.0% (4/4) |
+| Numeric groundedness vs whole KB | n/a | 100.0% (4/4) |
 | Numeric fact recall vs reference | n/a | n/a |
