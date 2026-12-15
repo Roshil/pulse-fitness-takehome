@@ -117,7 +117,6 @@
  ],
  "sunday": [
   "sunday",
-  "sun",
   "aaitabar",
   "aitabar",
   "aaitabaar",
@@ -125,7 +124,6 @@
  ],
  "saturday": [
   "saturday",
-  "sat",
   "sanibar",
   "shanibar",
   "शनिबार"
@@ -142,7 +140,6 @@
   "tue",
   "wed",
   "thu",
-  "fri",
   "somabar",
   "sombar",
   "mangalbar",
@@ -164,7 +161,6 @@
   "tihar",
   "laxmi",
   "puja",
-  "new year",
   "बिदा",
   "दशैं",
   "दशैँ",
@@ -334,7 +330,6 @@
  "schedule": [
   "schedule",
   "timetable",
-  "tuesday",
   "तालिका"
  ],
  "pt": [
@@ -416,7 +411,6 @@
   "refunds",
   "cancel",
   "cancellation",
-  "money back",
   "firta",
   "radda",
   "फिर्ता",
@@ -453,8 +447,6 @@
  ],
  "age": [
   "age",
-  "old",
-  "years",
   "kid",
   "kids",
   "child",
@@ -515,10 +507,8 @@
   "सप्लिमेन्ट"
  ],
  "about": [
-  "about",
   "owner",
   "ownership",
-  "company",
   "history"
  ],
  "location": [
