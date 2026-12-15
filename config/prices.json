@@ -1,0 +1,6 @@
+{
+  "_comment": "USD per million tokens. Anthropic prices from platform.claude.com/docs/en/about-claude/pricing (fetched 2026-12-15). gpt-4o price is its 2024-25 list price and is NOT re-verified. In --mock runs each call is priced at the model the pipeline WOULD have called, with estimated token counts.",
+  "claude-haiku-5-5": {"input": 0.10, "output": 0.50},
+  "claude-sonnet-5-5": {"input": 2.00, "output": 10.00},
+  "gpt-4o": {"input": 2.50, "output": 10.00, "_unverified": true}
+}

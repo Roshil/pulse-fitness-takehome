@@ -1,0 +1,45 @@
+{"id": "h01", "lang_mode": "en", "query": "Who owns the company and when did you start?", "gold": ["01-about.md"]}
+{"id": "h02", "lang_mode": "en", "query": "Which floor is the Baluwatar gym on?", "gold": ["02-locations.md"]}
+{"id": "h03", "lang_mode": "en", "query": "What time does Jhamsikhel shut on Saturdays?", "gold": ["03-opening-hours.md", "06-samaya-ne.md"]}
+{"id": "h04", "lang_mode": "en", "query": "How much for 6 months of Plus?", "gold": ["04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h05", "lang_mode": "en", "query": "Is a couple discount available for me and my wife?", "gold": ["04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h06", "lang_mode": "en", "query": "Can my 12 year old come to the gym with me?", "gold": ["21-age-health-policy.md"]}
+{"id": "h07", "lang_mode": "en", "query": "Do I get a refund on personal training sessions I did not use?", "gold": ["16-cancellation-refund.md", "11-personal-training.md", "17-rad-ra-firta-ne.md"]}
+{"id": "h08", "lang_mode": "en", "query": "I want to give my membership to my brother, how?", "gold": ["18-membership-transfer.md"]}
+{"id": "h09", "lang_mode": "en", "query": "Are there towels provided?", "gold": ["19-amenities.md"]}
+{"id": "h10", "lang_mode": "en", "query": "Where do I leave my scooter at Jhamsikhel?", "gold": ["20-parking.md"]}
+{"id": "h11", "lang_mode": "en", "query": "When does zumba run at Baluwatar?", "gold": ["10-class-schedule.md", "09-group-classes.md"]}
+{"id": "h12", "lang_mode": "en", "query": "What happens if I miss booked classes?", "gold": ["09-group-classes.md"]}
+{"id": "h13", "lang_mode": "en", "query": "Can I get a VAT bill in my company's name?", "gold": ["13-payment-methods.md", "14-bhuktani-ne.md"]}
+{"id": "h14", "lang_mode": "en", "query": "How long can I put my membership on hold?", "gold": ["15-freeze-policy.md"]}
+{"id": "h15", "lang_mode": "en", "query": "What's the email for support?", "gold": ["25-contact.md"]}
+{"id": "h16", "lang_mode": "ne_deva", "query": "झम्सिखेल शाखा कहाँ पर्छ?", "gold": ["02-locations.md"]}
+{"id": "h17", "lang_mode": "ne_deva", "query": "शनिबार थमेल कति बजेसम्म खुला रहन्छ?", "gold": ["06-samaya-ne.md", "03-opening-hours.md"]}
+{"id": "h18", "lang_mode": "ne_deva", "query": "प्रिमियम योजना एक वर्षको कति हो?", "gold": ["05-mulya-suchi-ne.md", "04-membership-pricing.md"]}
+{"id": "h19", "lang_mode": "ne_deva", "query": "लकर भाडामा लिन कति लाग्छ?", "gold": ["05-mulya-suchi-ne.md", "04-membership-pricing.md", "19-amenities.md"]}
+{"id": "h20", "lang_mode": "ne_deva", "query": "परीक्षणको लागि के के लिएर आउनुपर्छ?", "gold": ["08-nishulka-parikshan-ne.md", "07-free-trial.md"]}
+{"id": "h21", "lang_mode": "ne_deva", "query": "व्यक्तिगत प्रशिक्षकको १० सत्रको प्याकेज कति हो?", "gold": ["12-vyaktigat-prashikshan-ne.md", "11-personal-training.md"]}
+{"id": "h22", "lang_mode": "ne_deva", "query": "खल्तीबाट भुक्तानी गर्न मिल्छ?", "gold": ["14-bhuktani-ne.md", "13-payment-methods.md"]}
+{"id": "h23", "lang_mode": "ne_deva", "query": "सदस्यता रोक्न मिल्छ? म विदेश जाँदैछु।", "gold": ["15-freeze-policy.md"]}
+{"id": "h24", "lang_mode": "ne_deva", "query": "३ महिनापछि रद्द गरे पैसा फिर्ता हुन्छ?", "gold": ["17-rad-ra-firta-ne.md", "16-cancellation-refund.md"]}
+{"id": "h25", "lang_mode": "ne_deva", "query": "थमेलमा गाडी राख्ने ठाउँ छ?", "gold": ["20-parking.md"]}
+{"id": "h26", "lang_mode": "ne_deva", "query": "महिला प्रशिक्षक पाइन्छ?", "gold": ["23-mahila-samaya-ne.md", "22-women-only-hours.md"]}
+{"id": "h27", "lang_mode": "ne_deva", "query": "साथीलाई ल्याए के पाइन्छ?", "gold": ["24-referral-corporate.md", "04-membership-pricing.md"]}
+{"id": "h28", "lang_mode": "ne_deva", "query": "स्पिन क्लास कुन शाखामा हुन्छ?", "gold": ["09-group-classes.md", "10-class-schedule.md", "19-amenities.md"]}
+{"id": "h29", "lang_mode": "ne_deva", "query": "उच्च रक्तचाप छ, जिम जान डाक्टरको कागज चाहिन्छ?", "gold": ["21-age-health-policy.md"]}
+{"id": "h30", "lang_mode": "ne_deva", "query": "दशैंमा जिम बन्द हुन्छ?", "gold": ["03-opening-hours.md"]}
+{"id": "h31", "lang_mode": "ne_latin", "query": "baluwatar ko address kaha ho?", "gold": ["02-locations.md"]}
+{"id": "h32", "lang_mode": "ne_latin", "query": "jhamsikhel aaitabaar kati baje khulchha?", "gold": ["03-opening-hours.md", "06-samaya-ne.md"]}
+{"id": "h33", "lang_mode": "ne_latin", "query": "premium ko 3 mahina ko kati lagcha?", "gold": ["04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h34", "lang_mode": "ne_latin", "query": "day pass kati ho jhamsikhel ma?", "gold": ["04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h35", "lang_mode": "ne_latin", "query": "trial ko lagi pahila book garnu parcha ki sidhai aauna milcha?", "gold": ["07-free-trial.md", "08-nishulka-parikshan-ne.md"]}
+{"id": "h36", "lang_mode": "ne_latin", "query": "yoga class kati baje huncha thamel ma?", "gold": ["10-class-schedule.md", "09-group-classes.md"]}
+{"id": "h37", "lang_mode": "ne_latin", "query": "card bata tirda extra charge lagcha?", "gold": ["13-payment-methods.md", "14-bhuktani-ne.md"]}
+{"id": "h38", "lang_mode": "ne_latin", "query": "membership arko manche lai dina milcha?", "gold": ["18-membership-transfer.md"]}
+{"id": "h39", "lang_mode": "ne_latin", "query": "mahila haru ko lagi chuttai time cha?", "gold": ["22-women-only-hours.md", "23-mahila-samaya-ne.md"]}
+{"id": "h40", "lang_mode": "ne_latin", "query": "15 barsa ko bhai le gym garna paucha?", "gold": ["21-age-health-policy.md"]}
+{"id": "h41", "lang_mode": "ne_latin", "query": "company ko staff haru lai discount cha?", "gold": ["24-referral-corporate.md", "04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h42", "lang_mode": "ne_latin", "query": "steam room chha ki chhaina?", "gold": ["19-amenities.md"]}
+{"id": "h43", "lang_mode": "mixed", "query": "Thamel मा locker पाइन्छ?", "gold": ["19-amenities.md", "04-membership-pricing.md", "05-mulya-suchi-ne.md"]}
+{"id": "h44", "lang_mode": "mixed", "query": "refund कति दिनमा आउँछ?", "gold": ["16-cancellation-refund.md", "17-rad-ra-firta-ne.md"]}
+{"id": "h45", "lang_mode": "mixed", "query": "PT session cancel गर्न कति घण्टा अगाडि भन्नुपर्छ?", "gold": ["11-personal-training.md", "12-vyaktigat-prashikshan-ne.md"]}
