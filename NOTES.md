@@ -54,6 +54,7 @@ Fixed in `eval/label_fixes.json` (an overlay); every metric is reported on both 
 - Romanized text with dropped vowels (`mmbrshp kati prcha`): 79% retrieval hit (baseline 61%). Held-out misses (`owns`, `12 year old`, `रोक्न`) are glossary gaps, left unfixed to keep the set clean.
 - The glossary is manual per tenant; at scale a model drafts it offline and a person reviews.
 - The number guard is blind to wrong branches and flipped negations; only the paid judge catches them.
+- anthropic SDK 2.x removed `temperature`, so on it the engine cannot pin temperature 0 and the baseline's 0.7 is not applied; both run at the API default (`engine.llm.anthropic_create` drops the argument). Run-to-run variance in live numbers is therefore unmeasured.
 - Names need an explicit cue; "Ram here" is missed by design. Branch follows the label convention that a single mention counts as a preference, which I would confirm with the business.
 
 ## With another week

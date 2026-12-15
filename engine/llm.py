@@ -11,6 +11,26 @@ from .ledger import Ledger, estimate_tokens
 
 DEFAULT_MODEL = {"anthropic": "claude-haiku-5-5", "openai": "gpt-4o-mini"}
 
+_ACCEPTED: dict[int, set[str]] = {}
+
+
+def anthropic_create(client, **kwargs):
+    """messages.create, passing only the arguments the installed SDK accepts.
+
+    anthropic SDK 2.x removed `temperature`/`top_p`/`top_k` from messages.create;
+    1.x accepted them. Rather than pin an old SDK, drop what this version does not
+    take. Returns (response, dropped_argument_names) so callers can record it.
+    """
+    import inspect
+    create = client.messages.create
+    key = id(type(client.messages))
+    if key not in _ACCEPTED:
+        _ACCEPTED[key] = set(inspect.signature(create).parameters)
+    dropped = [k for k in kwargs if k not in _ACCEPTED[key]]
+    for k in dropped:
+        kwargs.pop(k)
+    return create(**kwargs), dropped
+
 
 class Provider:
     def __init__(self, mock: bool = False, model: str | None = None) -> None:
@@ -43,8 +63,8 @@ class Provider:
                             time.perf_counter() - t0, estimated=True)
             return out
         if self.name == "anthropic":
-            resp = self._client.messages.create(
-                model=self.model, max_tokens=max_tokens, temperature=0, system=system,
+            resp, _ = anthropic_create(
+                self._client, model=self.model, max_tokens=max_tokens, temperature=0, system=system,
                 messages=[{"role": "user", "content": user}])
             text = "".join(b.text for b in resp.content if b.type == "text").strip()
             ledger.add_call(step, self.model, resp.usage.input_tokens, resp.usage.output_tokens,

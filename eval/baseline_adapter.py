@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 import baseline as B  # noqa: E402
 from engine.ledger import Ledger, estimate_tokens  # noqa: E402
+from engine.llm import anthropic_create  # noqa: E402
 
 _current: dict = {"ledger": None, "context": []}
 
@@ -50,8 +51,10 @@ def _instrumented_complete(self, prompt: str, usage, temperature: float = 0.7) -
         ledger.add_call(step, self.model, u.prompt_tokens if u else 0, u.completion_tokens if u else 0,
                         time.perf_counter() - t0, estimated=False)
         return (resp.choices[0].message.content or "").strip()
-    resp = self._client.messages.create(
-        model=self.model, max_tokens=1024, temperature=temperature,
+    # baseline.py asks for temperature=0.7; anthropic SDK 2.x has no temperature argument,
+    # so on that SDK the baseline runs at the API default. Recorded in NOTES.md.
+    resp, _ = anthropic_create(
+        self._client, model=self.model, max_tokens=1024, temperature=temperature,
         messages=[{"role": "user", "content": prompt}])
     usage.add(resp.usage.input_tokens + resp.usage.output_tokens)
     ledger.add_call(step, self.model, resp.usage.input_tokens, resp.usage.output_tokens,

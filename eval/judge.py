@@ -27,8 +27,9 @@ Return JSON only: {{"claims": [{{"claim": "...", "supported": true|false}}], "is
 
 
 def judge(client, context: str, reply: str) -> dict:
-    resp = client.messages.create(model=JUDGE_MODEL, max_tokens=800, temperature=0,
-                                  messages=[{"role": "user", "content": PROMPT.format(context=context, reply=reply)}])
+    from engine.llm import anthropic_create
+    resp, _ = anthropic_create(client, model=JUDGE_MODEL, max_tokens=800, temperature=0,
+                               messages=[{"role": "user", "content": PROMPT.format(context=context, reply=reply)}])
     text = "".join(b.text for b in resp.content if b.type == "text")
     m = re.search(r"\{.*\}", text, re.S)
     obj = json.loads(m.group()) if m else {"claims": [], "is_refusal": False}
