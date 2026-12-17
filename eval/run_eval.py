@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,15 +41,48 @@ def make_system(name: str, mock: bool):
     raise ValueError(name)
 
 
-def run_system(name: str, records: list[dict], mock: bool, out_path: Path) -> list[dict]:
-    system = make_system(name, mock)
+def _error_output(rid: str, err: Exception, latency: float) -> dict:
+    """A failed message is recorded, counted, and excluded from reply metrics; it does not
+    stop the run. Lead fields are empty, so it counts as a miss in lead recall."""
+    return {"id": rid, "reply": "", "reply_source": "error", "route": "error",
+            "error": f"{type(err).__name__}: {err}"[:300],
+            "lead_fields": {"name": None, "phone": None, "preferred_branch": None},
+            "retrieved": [], "context": "", "steps": [], "provider_calls": 0,
+            "latency_s": round(latency, 4)}
+
+
+def run_system(name: str, records: list[dict], mock: bool, out_path: Path,
+               resume: bool = False) -> list[dict]:
+    done: dict[str, dict] = {}
+    if resume and out_path.exists():
+        for line in out_path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                o = json.loads(line)
+                if o.get("reply_source") != "error":  # failed messages are retried
+                    done[o["id"]] = o
+        print(f"[{name}] resuming: {len(done)} finished results kept", file=sys.stderr, flush=True)
+    system = None
     outputs = []
     with out_path.open("w", encoding="utf-8", newline="\n") as fh:
-        for r in records:
-            o = system.handle(r.get("history") or [], r["message"])
-            o["id"] = r["id"]
+        for i, r in enumerate(records, 1):
+            if r["id"] in done:
+                o = done[r["id"]]
+                tag = "kept"
+            else:
+                system = system or make_system(name, mock)
+                t0 = time.perf_counter()
+                try:
+                    o = system.handle(r.get("history") or [], r["message"])
+                    o["id"] = r["id"]
+                    tag = f"calls={o['provider_calls']} {o['latency_s']:.1f}s"
+                except Exception as e:  # noqa: BLE001 - one bad call must not lose the run
+                    o = _error_output(r["id"], e, time.perf_counter() - t0)
+                    tag = f"ERROR {o['error'][:80]}"
             outputs.append(o)
             fh.write(json.dumps(o, ensure_ascii=False) + "\n")
+            fh.flush()
+            # progress goes to stderr so `> report.md` still captures only the report
+            print(f"[{name} {i}/{len(records)}] {r['id']} {tag}", file=sys.stderr, flush=True)
     return outputs
 
 
@@ -58,6 +92,8 @@ def score(records, outputs) -> dict:
         "leads": {"original_labels": M.lead_metrics(records, outputs),
                   "corrected_labels": M.lead_metrics(fixed, outputs)},
         "retrieval": M.retrieval_metrics(records, outputs),
+        "context_coverage": {"original_labels": M.context_coverage(records, outputs),
+                             "corrected_labels": M.context_coverage(fixed, outputs)},
         "replies": {"original_labels": M.reply_metrics(records, outputs),
                     "corrected_labels": M.reply_metrics(fixed, outputs)},
         "cost": M.cost_metrics(outputs),
@@ -107,6 +143,10 @@ def render(report: dict, mode: str) -> str:
                      f"{v['latency_mean_ms']:.2f} | {v['latency_p95_ms']:.2f} |")
         L.append("")
     L += ["Routes: " + "; ".join(f"**{s}** {report[s]['routes']}" for s in systems), ""]
+    errs = {s: report[s]["routes"].get("error/error", 0) for s in systems}
+    if any(errs.values()):
+        L += ["**Failed messages** (provider error or timeout; excluded from reply metrics, counted as misses in "
+              "lead recall; rerun with `--resume`): " + "; ".join(f"{s} {n}" for s, n in errs.items()), ""]
 
     for lab in ("original_labels", "corrected_labels"):
         L += [f"## Lead capture ({lab.replace('_', ' ')})", "",
@@ -130,9 +170,19 @@ def render(report: dict, mode: str) -> str:
         L.append(f"| {mode_} | " + " | ".join(cells) + " |")
     L.append("")
 
+    L += ["## Context coverage: does the retrieved context contain the reference answer's numbers?", "", hdr, sep]
+    for lab in ("original_labels", "corrected_labels"):
+        L.append(f"| Reference numbers in context ({lab.split('_')[0]}) | " +
+                 " | ".join(_rate(report[s]["context_coverage"][lab]["numbers"]) for s in systems) + " |")
+        L.append(f"| Items fully covered ({lab.split('_')[0]}) | " +
+                 " | ".join(_rate(report[s]["context_coverage"][lab]["items_fully_covered"]) for s in systems) + " |")
+    L.append("| Partially covered (corrected) | " +
+             " | ".join(", ".join(report[s]["context_coverage"]["corrected_labels"]["partial"]) or "-" for s in systems) + " |")
+    L.append("")
+
     for lab in ("original_labels", "corrected_labels"):
         L += [f"## Replies ({lab.replace('_', ' ')})", "", hdr, sep]
-        rows = [("Scored replies (non-mock)", lambda r: f"{r['scored_replies']} (excluded {r['excluded_mock_replies']})"),
+        rows = [("Scored replies (excl. mock/failed)", lambda r: f"{r['scored_replies']} (excluded {r['excluded_mock_replies']})"),
                 ("Script match", lambda r: _rate(r["script_match"])),
                 ("Register match (en vs romanized ne, Latin replies)", lambda r: _rate(r["register_match_latin"])),
                 ("Correct refusal (kb_answerable=false)", lambda r: _rate(r["correct_refusal"])),
@@ -152,6 +202,8 @@ def main() -> None:
     ap.add_argument("--systems", default="baseline,engine")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--out-dir", default="results")
+    ap.add_argument("--resume", action="store_true",
+                    help="keep finished results in results/<system>_<mode>_outputs.jsonl; rerun only missing or failed messages")
     args = ap.parse_args()
 
     mode = "mock" if args.mock else "live"
@@ -161,7 +213,7 @@ def main() -> None:
 
     report = {}
     for name in args.systems.split(","):
-        outputs = run_system(name, records, args.mock, out_dir / f"{name}_{mode}_outputs.jsonl")
+        outputs = run_system(name, records, args.mock, out_dir / f"{name}_{mode}_outputs.jsonl", args.resume)
         report[name] = score(records, outputs)
 
     (out_dir / f"report_{mode}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")

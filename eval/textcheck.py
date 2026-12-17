@@ -58,16 +58,19 @@ def numbers(text: str) -> set[int]:
 
 
 def supported(reply: str, sources: list[str], allow_derived: bool = True) -> tuple[bool, set[int]]:
-    """Numeric support: every number in reply appears in sources, or is a sum/difference
-    of two source numbers >= 100 (totals), or a 12h form of a 24h source hour, or 0..12."""
+    """Numeric support: every number in reply appears in sources, or is a sum/difference of
+    two source numbers >= 100 that the reply itself also states, or a 12h form of a 24h
+    source hour, or 0..12."""
     src = set()
     for s in sources:
         src |= numbers(s)
+    in_reply = numbers(reply)
     ok = set(src) | set(range(0, 13)) | {h - 12 for h in src if 13 <= h <= 23}
     if allow_derived:
-        big = [n for n in src if n >= 100]
-        ok |= {a + b for a in big for b in big} | {a - b for a in big for b in big if a > b}
-    missing = numbers(reply) - ok
+        # a total counts only if the reply also states its parts ("8,500 + 500 = 9,000")
+        shown = [n for n in in_reply & src if n >= 100]
+        ok |= {a + b for a in shown for b in shown} | {a - b for a in shown for b in shown if a > b}
+    missing = in_reply - ok
     return (not missing), missing
 
 

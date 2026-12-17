@@ -25,6 +25,8 @@ def apply_fixes(records: list[dict]) -> list[dict]:
     out = copy.deepcopy(records)
     by_id = {r["id"]: r for r in out}
     for f in fixes:
+        if f["id"] not in by_id:  # running on a subset (--limit)
+            continue
         r = by_id[f["id"]]
         path = f["field"].split(".")
         tgt = r
@@ -100,9 +102,37 @@ def retrieval_metrics(records, outputs) -> dict:
                 "n": v[1]} for k, v in by.items()}
 
 
+def context_coverage(records, outputs) -> dict:
+    """Does the context the model actually saw contain the answer?
+
+    For each answerable item with a reference answer: the share of the reference's
+    numbers (>12, excluding numbers the customer typed) present in the retrieved
+    context, with totals of two context numbers counted. Doc-level hit rate cannot
+    see a right-doc-wrong-section miss; this can.
+    """
+    hit = tot = full = n_items = 0
+    partial = []
+    for r, o in zip(records, outputs):
+        ref = r.get("reference_answer")
+        if not (r.get("kb_answerable") and ref and o.get("route") == "llm"):
+            continue
+        want = numbers(ref) - set(range(0, 13)) - numbers(r["message"])
+        if not want:
+            continue
+        have = numbers(o.get("context", ""))
+        big = [n for n in have if n >= 100]
+        have |= {a + b for a in big for b in big}
+        h = len(want & have)
+        hit, tot, n_items = hit + h, tot + len(want), n_items + 1
+        full += h == len(want)
+        if h < len(want):
+            partial.append(r["id"])
+    return {"numbers": _rate(hit, tot), "items_fully_covered": _rate(full, n_items), "partial": partial}
+
+
 def reply_metrics(records, outputs) -> dict:
     """Metrics that need a real reply. Mock replies are excluded and counted."""
-    scored = [(r, o) for r, o in zip(records, outputs) if o["reply_source"] != "mock"]
+    scored = [(r, o) for r, o in zip(records, outputs) if o["reply_source"] not in ("mock", "error")]
     excluded = len(records) - len(scored)
 
     # script / register

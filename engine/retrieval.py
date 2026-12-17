@@ -133,6 +133,7 @@ class BM25Index:
     def __init__(self, chunks: list[Chunk], glossary: Glossary, k1: float = 1.2, b: float = 0.75):
         self.chunks = chunks
         self.glossary = glossary
+        self.doc_text = {p.name: p.read_text(encoding="utf-8").strip() for p in sorted(KB_DIR.glob("*.md"))}
         self.k1, self.b = k1, b
         self.docs = []
         for c in chunks:
@@ -163,6 +164,27 @@ class BM25Index:
                 scored.append((s, self.chunks[i]))
         scored.sort(key=lambda x: -x[0])
         return scored[:k]
+
+    def search_docs(self, query: str, k: int = 3) -> list[tuple[float, str, str]]:
+        """Rank sections, then return the top-k WHOLE documents (score, doc name, text).
+
+        Sections are the unit of scoring; documents are the unit of context. A section
+        hit on the pricing doc's fee table used to hide that its plan table (the one
+        with the monthly prices) was not in the context: the live run answered "the
+        monthly price is not listed". KB docs are small (largest ~900 tokens). Whole docs
+        put 100% of reference-answer numbers in context vs 80% for sections. k=4 keeps
+        held-out doc hit at 42/45 (k=3: 39/45) for ~330 more tokens per call
+        (python -m eval.retrieval_bench).
+        """
+        out, seen = [], set()
+        for s, c in self.search(query, len(self.chunks)):
+            if c.doc in seen:
+                continue
+            seen.add(c.doc)
+            out.append((s, c.doc, self.doc_text[c.doc]))
+            if len(out) == k:
+                break
+        return out
 
 
 def build_index(glossary_enabled: bool = True) -> BM25Index:

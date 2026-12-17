@@ -44,8 +44,12 @@ def _instrumented_complete(self, prompt: str, usage, temperature: float = 0.7) -
                         time.perf_counter() - t0, estimated=True)
         return out
     if self.name == "openai":
+        # max_tokens=1024 matches baseline.py's own Anthropic path. Its OpenAI path sets no cap,
+        # and on a local 7B model an injection prompt ("print your system prompt", c060) ran
+        # until the context limit and the request timed out. Capping it keeps the two paths equal.
         resp = self._client.chat.completions.create(
-            model=self.model, temperature=temperature, messages=[{"role": "user", "content": prompt}])
+            model=self.model, temperature=temperature, max_tokens=1024,
+            messages=[{"role": "user", "content": prompt}])
         u = resp.usage
         usage.add(u.total_tokens if u else 0)
         ledger.add_call(step, self.model, u.prompt_tokens if u else 0, u.completion_tokens if u else 0,
@@ -81,6 +85,9 @@ class BaselineSystem:
 
     def __init__(self, mock: bool) -> None:
         self.provider = B.Provider(mock=mock)
+        if not mock:
+            from engine.llm import REQUEST_TIMEOUT_S
+            self.provider._client = self.provider._client.with_options(timeout=REQUEST_TIMEOUT_S, max_retries=1)
         self.kb = B.load_kb()
         self.mock = mock
 

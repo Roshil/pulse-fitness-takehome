@@ -10,6 +10,8 @@ import time
 from .ledger import Ledger, estimate_tokens
 
 DEFAULT_MODEL = {"anthropic": "claude-haiku-5-5", "openai": "gpt-4o-mini"}
+# Per-request timeout. SDK defaults (10 min, 2 retries) let one hung call stall a run for 30 min.
+REQUEST_TIMEOUT_S = float(os.environ.get("REQUEST_TIMEOUT_S", "180"))
 
 _ACCEPTED: dict[int, set[str]] = {}
 
@@ -44,10 +46,10 @@ class Provider:
         if requested == "openai" or (not requested and os.environ.get("OPENAI_API_KEY")
                                      and not os.environ.get("ANTHROPIC_API_KEY")):
             from openai import OpenAI
-            self.name, self._client = "openai", OpenAI()
+            self.name, self._client = "openai", OpenAI(timeout=REQUEST_TIMEOUT_S, max_retries=1)
         elif os.environ.get("ANTHROPIC_API_KEY"):
             import anthropic
-            self.name, self._client = "anthropic", anthropic.Anthropic()
+            self.name, self._client = "anthropic", anthropic.Anthropic(timeout=REQUEST_TIMEOUT_S, max_retries=1)
         else:
             sys.exit("No provider key. Set ANTHROPIC_API_KEY or OPENAI_API_KEY, or use --mock.")
         self.model = model or os.environ.get("ENGINE_MODEL", DEFAULT_MODEL[self.name])
