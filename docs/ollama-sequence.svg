@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1900" height="1468" viewBox="0 0 1900 1468">
+<defs><marker id="a" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#444"/></marker><marker id="g" markerWidth="12" markerHeight="10" refX="11" refY="5" orient="auto"><path d="M0,0 L12,5 L0,10 z" fill="#4E9A5F"/></marker></defs>
+<rect width="1900" height="1468" fill="white"/>
+<text x="950.0" y="52" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="30" font-weight="700">One engine request through the local Ollama server</text>
+<text x="950.0" y="86" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="19" fill="#555">Solid arrows: calls. Dashed green: responses. Everything happens on the laptop; no request leaves 127.0.0.1.</text>
+<line x1="290.0" y1="208" x2="290.0" y2="1398" stroke="#8664B5" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+<rect x="150.0" y="148" width="280" height="60" rx="12" fill="#F4F0FA" stroke="#8664B5" stroke-width="2.2"/>
+<text x="290.0" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">run_eval.py</text>
+<text x="290.0" y="196" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">eval harness</text>
+<rect x="150.0" y="1394" width="280" height="60" rx="12" fill="#F4F0FA" stroke="#8664B5" stroke-width="2.2"/>
+<text x="290.0" y="1420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">run_eval.py</text>
+<text x="290.0" y="1442" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">eval harness</text>
+<line x1="620.0" y1="208" x2="620.0" y2="1398" stroke="#4E9A5F" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+<rect x="480.0" y="148" width="280" height="60" rx="12" fill="#E9F6EC" stroke="#4E9A5F" stroke-width="2.2"/>
+<text x="620.0" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">Engine</text>
+<text x="620.0" y="196" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">engine/pipeline.py</text>
+<rect x="480.0" y="1394" width="280" height="60" rx="12" fill="#E9F6EC" stroke="#4E9A5F" stroke-width="2.2"/>
+<text x="620.0" y="1420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">Engine</text>
+<text x="620.0" y="1442" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">engine/pipeline.py</text>
+<line x1="950.0" y1="208" x2="950.0" y2="1398" stroke="#8664B5" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+<rect x="810.0" y="148" width="280" height="60" rx="12" fill="#F4F0FA" stroke="#8664B5" stroke-width="2.2"/>
+<text x="950.0" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">openai SDK</text>
+<text x="950.0" y="196" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">OPENAI_BASE_URL → Ollama</text>
+<rect x="810.0" y="1394" width="280" height="60" rx="12" fill="#F4F0FA" stroke="#8664B5" stroke-width="2.2"/>
+<text x="950.0" y="1420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">openai SDK</text>
+<text x="950.0" y="1442" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">OPENAI_BASE_URL → Ollama</text>
+<line x1="1280.0" y1="208" x2="1280.0" y2="1398" stroke="#C9503F" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+<rect x="1140.0" y="148" width="280" height="60" rx="12" fill="#FFF4F2" stroke="#C9503F" stroke-width="2.2"/>
+<text x="1280.0" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">ollama serve</text>
+<text x="1280.0" y="196" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">127.0.0.1:11434</text>
+<rect x="1140.0" y="1394" width="280" height="60" rx="12" fill="#FFF4F2" stroke="#C9503F" stroke-width="2.2"/>
+<text x="1280.0" y="1420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">ollama serve</text>
+<text x="1280.0" y="1442" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">127.0.0.1:11434</text>
+<line x1="1610.0" y1="208" x2="1610.0" y2="1398" stroke="#C9503F" stroke-width="2" stroke-dasharray="6,6" opacity="0.6"/>
+<rect x="1470.0" y="148" width="280" height="60" rx="12" fill="#FFF4F2" stroke="#C9503F" stroke-width="2.2"/>
+<text x="1610.0" y="174" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">llama.cpp runner</text>
+<text x="1610.0" y="196" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">qwen2.5:7b on GPU</text>
+<rect x="1470.0" y="1394" width="280" height="60" rx="12" fill="#FFF4F2" stroke="#C9503F" stroke-width="2.2"/>
+<text x="1610.0" y="1420" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="20" font-weight="700">llama.cpp runner</text>
+<text x="1610.0" y="1442" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="15" fill="#555">qwen2.5:7b on GPU</text>
+<text x="308.0" y="260" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">handle(history, message)</text>
+<line x1="290.0" y1="292" x2="614.0" y2="292" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="634.0" y="322" width="445.50000000000006" height="70" rx="10" fill="#FFF8E1" stroke="#C9A227" stroke-width="1.6"/>
+<text x="650.0" y="344" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">detect language · extract leads · route ·</text>
+<text x="650.0" y="368" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">retrieve top-4 whole docs   (local Python, &lt; 1 ms)</text>
+<text x="638.0" y="448" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">chat.completions.create(model=&quot;qwen2.5:7b&quot;,</text>
+<text x="638.0" y="472" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">  messages=[system rules, KNOWLEDGE + message],</text>
+<text x="638.0" y="496" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">  temperature=0, max_tokens=600,</text>
+<text x="638.0" y="520" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">  response_format={&quot;type&quot;: &quot;json_object&quot;})</text>
+<line x1="620.0" y1="552" x2="944.0" y2="552" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="968.0" y="590" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">POST http://localhost:11434/v1/chat/completions</text>
+<text x="968.0" y="614" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">Authorization: Bearer ollama   (ignored)</text>
+<line x1="950.0" y1="646" x2="1274.0" y2="646" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>
+<text x="1298.0" y="684" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">first request: load weights from ~/.ollama/models</text>
+<text x="1298.0" y="708" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">into GPU memory (a few seconds); later: already loaded</text>
+<line x1="1280.0" y1="740" x2="1604.0" y2="740" stroke="#444" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="1150.5" y="770" width="445.50000000000006" height="70" rx="10" fill="#FFF8E1" stroke="#C9A227" stroke-width="1.6"/>
+<text x="1166.5" y="792" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">tokenize prompt (≤ 8,192-token context)</text>
+<text x="1166.5" y="816" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">generate the reply token by token</text>
+<text x="1298.0" y="896" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">generated text + token counts</text>
+<line x1="1610.0" y1="928" x2="1286.0" y2="928" stroke="#4E9A5F" stroke-width="2.4" stroke-dasharray="9,6" marker-end="url(#g)"/>
+<text x="968.0" y="966" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">200 OK  {choices[0].message.content,</text>
+<text x="968.0" y="990" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">  usage: {prompt_tokens, completion_tokens}}</text>
+<line x1="1280.0" y1="1022" x2="956.0" y2="1022" stroke="#4E9A5F" stroke-width="2.4" stroke-dasharray="9,6" marker-end="url(#g)"/>
+<text x="638.0" y="1060" font-family="'DejaVu Sans Mono', Menlo, Consolas, monospace" font-size="15.5">&#x27;{&quot;answerable&quot;: true, &quot;reply&quot;: &quot;...&quot;}&#x27;</text>
+<line x1="950.0" y1="1092" x2="626.0" y2="1092" stroke="#4E9A5F" stroke-width="2.4" stroke-dasharray="9,6" marker-end="url(#g)"/>
+<rect x="634.0" y="1122" width="445.50000000000006" height="70" rx="10" fill="#FFF8E1" stroke="#C9A227" stroke-width="1.6"/>
+<text x="650.0" y="1144" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">parse JSON · number guard · trim</text>
+<text x="650.0" y="1168" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">ledger records tokens in/out + latency</text>
+<text x="308.0" y="1248" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17">reply · lead_fields · route · per-step ledger</text>
+<line x1="620.0" y1="1280" x2="296.0" y2="1280" stroke="#4E9A5F" stroke-width="2.4" stroke-dasharray="9,6" marker-end="url(#g)"/>
+<text x="950.0" y="1328" text-anchor="middle" font-family="Inter, 'DejaVu Sans', Arial, sans-serif" font-size="17" fill="#C9503F">After the last request, Ollama keeps the model loaded for 5 minutes, then unloads it ("Stopping..." in ollama ps).</text>
+</svg>
